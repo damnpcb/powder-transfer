@@ -1,0 +1,3 @@
+{ "name": "sterownik", "version": "0.1.0",
+  "description": "3x krokowy, PWM plyty WN, ADC, 2 krancowki dla NUCLEO-F401RE",
+  "frameworks": "cmsis", "platforms": "ststm32" }
