@@ -1,0 +1,27 @@
+{
+  "version": "2.0.0",
+  "options": {
+    "cwd": "${workspaceFolder}",
+    "env": {
+      "PATH": "${env:LOCALAPPDATA}\\xPacks\\xpack-arm-none-eabi-gcc-15.2.1-1.1\\bin;C:\\Program Files\\Git\\usr\\bin;${env:PATH}"
+    }
+  },
+  "tasks": [
+    {
+      "label": "build debug",
+      "type": "process",
+      "command": "C:/ti/ccs2100/ccs/utils/bin/gmake.exe",
+      "args": ["-j4", "SHELL=sh.exe", "BUILD=build/debug", "OPT=-Og -g3"],
+      "problemMatcher": "$gcc",
+      "group": { "kind": "build", "isDefault": true }
+    },
+    {
+      "label": "build release",
+      "type": "process",
+      "command": "C:/ti/ccs2100/ccs/utils/bin/gmake.exe",
+      "args": ["-j4", "SHELL=sh.exe", "BUILD=build/release"],
+      "problemMatcher": "$gcc",
+      "group": "build"
+    }
+  ]
+}

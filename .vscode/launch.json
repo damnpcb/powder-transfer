@@ -1,0 +1,35 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Debug (wgraj i uruchom)",
+      "type": "cortex-debug",
+      "request": "launch",
+      "preLaunchTask": "build debug",
+      "runToEntryPoint": "main",
+      "cwd": "${workspaceFolder}",
+      "executable": "${workspaceFolder}/build/debug/firmware.elf",
+      "servertype": "openocd",
+      "serverpath": "${env:LOCALAPPDATA}/xPacks/xpack-openocd-0.12.0-7/bin/openocd.exe",
+      "armToolchainPath": "${env:LOCALAPPDATA}/xPacks/xpack-arm-none-eabi-gcc-15.2.1-1.1/bin",
+      "configFiles": ["${workspaceFolder}/debug/openocd.cfg"],
+      "device": "STM32F401RE",
+      "svdFile": "${env:LOCALAPPDATA}/xPacks/STM32F401.svd",
+      "liveWatch": { "enabled": true, "samplesPerSecond": 4 }
+    },
+    {
+      "name": "Attach (bez wgrywania)",
+      "type": "cortex-debug",
+      "request": "attach",
+      "cwd": "${workspaceFolder}",
+      "executable": "${workspaceFolder}/build/debug/firmware.elf",
+      "servertype": "openocd",
+      "serverpath": "${env:LOCALAPPDATA}/xPacks/xpack-openocd-0.12.0-7/bin/openocd.exe",
+      "armToolchainPath": "${env:LOCALAPPDATA}/xPacks/xpack-arm-none-eabi-gcc-15.2.1-1.1/bin",
+      "configFiles": ["${workspaceFolder}/debug/openocd.cfg"],
+      "device": "STM32F401RE",
+      "svdFile": "${env:LOCALAPPDATA}/xPacks/STM32F401.svd",
+      "liveWatch": { "enabled": true, "samplesPerSecond": 4 }
+    }
+  ]
+}
